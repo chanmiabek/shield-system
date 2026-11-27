@@ -161,4 +161,5 @@ Configure `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE
 The project is a hardened implementation baseline, not a certified emergency response service. Do not accept sensitive real-world cases until the deployment checklist, independent testing, legal review, safeguarding approvals, and operational staffing are complete.
 #   s h i e l d - s y s t e m - a i  
  #   s h i e l d - s y s t e m  
+ #   s h i e l d - s y s t e m  
  
