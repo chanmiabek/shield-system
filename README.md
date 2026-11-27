@@ -159,3 +159,5 @@ This version includes Supabase Auth flows at `/auth/login`, `/auth/register`, `/
 Configure `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN` in addition to the existing variables. The service-role key must remain server-only. Production rate limiting fails closed until Upstash is configured. See `docs/security.md` for required launch gates, backups, monitoring, safeguarding, and independent testing.
 
 The project is a hardened implementation baseline, not a certified emergency response service. Do not accept sensitive real-world cases until the deployment checklist, independent testing, legal review, safeguarding approvals, and operational staffing are complete.
+#   s h i e l d - s y s t e m - a i  
+ 
