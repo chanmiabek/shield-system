@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum AnalysisKind {
+  MESSAGE
+  JOB
+  URL
+}
+
+enum RiskLevel {
+  LOW
+  GUARDED
+  ELEVATED
+  HIGH
+}
+
+enum EmergencyStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  VERIFIED
+  ASSIGNED
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum EmergencySeverity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+model Analysis {
+  id           String       @id @default(cuid())
+  kind         AnalysisKind
+  subject      String?
+  inputPreview String       @db.VarChar(500)
+  riskScore    Int
+  riskLevel    RiskLevel
+  summary      String       @db.Text
+  redFlags     Json
+  recommended  Json
+  evidence     Json
+  provider     String       @default("demo")
+  createdAt    DateTime     @default(now())
+
+  @@index([createdAt])
+  @@index([kind, createdAt])
+}
+
+model EmergencyRequest {
+  id                String             @id @default(cuid())
+  reference         String             @unique
+  userId            String?
+  organizationId    String?
+  assignedTo        String?
+  title             String
+  description       String             @db.Text
+  category          String
+  severity          EmergencySeverity
+  suggestedSeverity EmergencySeverity?
+  location          String?
+  contact           String?
+  anonymous         Boolean            @default(false)
+  status            EmergencyStatus    @default(SUBMITTED)
+  aiSummary         String?            @db.Text
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
+  @@index([assignedTo, status])
+}
