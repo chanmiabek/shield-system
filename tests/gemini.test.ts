@@ -50,6 +50,7 @@ describe('Gemini integrations', () => {
     const response = await analyzeContent({
       kind: 'MESSAGE',
       content: 'Please pay a fee to confirm your offer.',
+      privacyConsent: true,
     });
 
     expect(response.provider).toBe('gemini');
@@ -62,7 +63,11 @@ describe('Gemini integrations', () => {
     generateContent.mockResolvedValueOnce({ text: '{"riskScore":500}' });
 
     await expect(
-      analyzeContent({ kind: 'MESSAGE', content: 'Review this message.' }),
+      analyzeContent({
+        kind: 'MESSAGE',
+        content: 'Review this message.',
+        privacyConsent: true,
+      }),
     ).rejects.toThrow('unreadable response');
   });
 
@@ -72,7 +77,11 @@ describe('Gemini integrations', () => {
     );
 
     await expect(
-      analyzeContent({ kind: 'MESSAGE', content: 'Review this message.' }),
+      analyzeContent({
+        kind: 'MESSAGE',
+        content: 'Review this message.',
+        privacyConsent: true,
+      }),
     ).rejects.toThrow('Gemini is temporarily unavailable (HTTP 503)');
   });
 

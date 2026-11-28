@@ -13,6 +13,7 @@ describe('ShieldAI demo analysis', () => {
     const result = await analyzeContent({
       kind: 'MESSAGE',
       content: 'Hello, your appointment is tomorrow.',
+      privacyConsent: true,
     });
     expect(result.provider).toBe('demo');
     expect(result.result.riskScore).toBeGreaterThanOrEqual(0);
@@ -25,6 +26,7 @@ describe('ShieldAI demo analysis', () => {
       kind: 'JOB',
       content:
         'Urgent! Pay a registration fee today and send your OTP to confirm the job.',
+      privacyConsent: true,
     });
     expect(
       result.result.redFlags.some((flag) =>
