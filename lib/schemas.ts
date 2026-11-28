@@ -8,6 +8,13 @@ export const analysisInputSchema = z.object({
     .min(4, 'Enter at least 4 characters.')
     .max(12000, 'Keep the content under 12,000 characters.'),
   context: z.string().trim().max(1200).optional(),
+  // This is intentionally validated on the server as well as in the UI. It
+  // prevents a caller from bypassing the disclosure before content is sent to
+  // an optional third-party analysis provider.
+  privacyConsent: z.literal(
+    true,
+    'Confirm that you have removed sensitive information before analyzing.',
+  ),
 });
 
 export const emergencyInputSchema = z.object({

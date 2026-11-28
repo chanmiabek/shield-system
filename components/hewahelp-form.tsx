@@ -78,23 +78,23 @@ export function HewaHelpForm() {
   if (submitted)
     return (
       <Panel className="mx-auto max-w-2xl p-7 sm:p-10">
-        <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-teal-300/15 text-teal-200">
+        <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-teal-300/15 text-teal-800">
           <CheckCircle2 size={32} />
         </div>
-        <p className="mt-6 text-center text-xs font-extrabold tracking-[.17em] text-teal-200 uppercase">
+        <p className="mt-6 text-center text-xs font-extrabold tracking-[.17em] text-teal-800 uppercase">
           Request submitted
         </p>
-        <h2 className="mt-3 text-center text-3xl font-black text-white">
+        <h2 className="mt-3 text-center text-3xl font-black text-slate-900">
           Your request has been recorded.
         </h2>
-        <p className="mt-3 text-center text-sm leading-7 text-slate-400">
+        <p className="mt-3 text-center text-sm leading-7 text-slate-600">
           {submitted.summary}
         </p>
-        <div className="mt-7 rounded-2xl border border-white/10 bg-black/10 p-5 text-center">
+        <div className="mt-7 rounded-2xl border border-slate-200 bg-slate-100 p-5 text-center">
           <p className="text-[10px] font-bold tracking-[.16em] text-slate-500 uppercase">
             Reference number
           </p>
-          <p className="mt-2 font-mono text-2xl font-black tracking-wider text-cyan-200">
+          <p className="mt-2 font-mono text-2xl font-black tracking-wider text-cyan-800">
             {submitted.reference}
           </p>
           <p className="mt-3 text-xs text-slate-500">
@@ -104,7 +104,7 @@ export function HewaHelpForm() {
               : 'Demo / database not connected'}
           </p>
         </div>
-        <div className="mt-5 rounded-xl border border-amber-300/15 bg-amber-300/[.06] p-4 text-xs leading-6 text-amber-100">
+        <div className="mt-5 rounded-xl border border-amber-300/15 bg-amber-300/[.06] p-4 text-xs leading-6 text-amber-900">
           <b>Important:</b> {submitted.message} If someone is in immediate
           danger, contact local emergency services directly. Do not wait for a
           response from this website.
@@ -132,16 +132,16 @@ export function HewaHelpForm() {
     );
   return (
     <Panel className="overflow-hidden">
-      <div className="border-b border-white/10 bg-gradient-to-r from-teal-400/10 to-transparent p-5 sm:p-7">
+      <div className="border-b border-slate-200 bg-gradient-to-r from-teal-400/10 to-transparent p-5 sm:p-7">
         <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-xl bg-teal-300/15 text-teal-200">
+          <span className="grid h-11 w-11 place-items-center rounded-xl bg-teal-300/15 text-teal-800">
             <HeartHandshake size={23} />
           </span>
           <div>
-            <h2 className="text-lg font-extrabold text-white">
+            <h2 className="text-lg font-extrabold text-slate-900">
               Tell us what support is needed
             </h2>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-600">
               Share only the information needed to understand your request.
             </p>
           </div>
@@ -150,7 +150,7 @@ export function HewaHelpForm() {
       <form onSubmit={submit} className="space-y-5 p-5 sm:p-7">
         <div>
           <label
-            className="mb-2 block text-xs font-bold text-slate-300"
+            className="mb-2 block text-xs font-bold text-slate-600"
             htmlFor="title"
           >
             Request title
@@ -168,7 +168,7 @@ export function HewaHelpForm() {
         </div>
         <div>
           <label
-            className="mb-2 block text-xs font-bold text-slate-300"
+            className="mb-2 block text-xs font-bold text-slate-600"
             htmlFor="category"
           >
             What kind of help is needed?
@@ -186,7 +186,7 @@ export function HewaHelpForm() {
         </div>
         <div>
           <label
-            className="mb-2 block text-xs font-bold text-slate-300"
+            className="mb-2 block text-xs font-bold text-slate-600"
             htmlFor="description"
           >
             Describe the situation
@@ -207,7 +207,7 @@ export function HewaHelpForm() {
           </p>
         </div>
         <div>
-          <span className="mb-3 block text-xs font-bold text-slate-300">
+          <span className="mb-3 block text-xs font-bold text-slate-600">
             How urgent is the situation?
           </span>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -216,10 +216,10 @@ export function HewaHelpForm() {
                 key={s.id}
                 type="button"
                 onClick={() => update('severity', s.id)}
-                className={`rounded-xl border p-3 text-left transition ${form.severity === s.id ? 'border-teal-300/50 bg-teal-300/10' : 'border-white/10 bg-white/[.02] hover:bg-white/[.05]'}`}
+                className={`rounded-xl border p-3 text-left transition ${form.severity === s.id ? 'border-teal-300/50 bg-teal-300/10' : 'border-slate-200 bg-white/[.02] hover:bg-slate-50'}`}
               >
                 <span
-                  className={`block text-sm font-extrabold ${s.id === 'CRITICAL' ? 'text-rose-200' : s.id === 'HIGH' ? 'text-orange-200' : 'text-white'}`}
+                  className={`block text-sm font-extrabold ${s.id === 'CRITICAL' ? 'text-rose-800' : s.id === 'HIGH' ? 'text-orange-800' : 'text-slate-900'}`}
                 >
                   {s.label}
                 </span>
@@ -233,7 +233,7 @@ export function HewaHelpForm() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label
-              className="mb-2 block text-xs font-bold text-slate-300"
+              className="mb-2 block text-xs font-bold text-slate-600"
               htmlFor="location"
             >
               General location (optional)
@@ -255,7 +255,7 @@ export function HewaHelpForm() {
           </div>
           <div>
             <label
-              className="mb-2 block text-xs font-bold text-slate-300"
+              className="mb-2 block text-xs font-bold text-slate-600"
               htmlFor="contact"
             >
               Safe contact method (optional)
@@ -271,7 +271,7 @@ export function HewaHelpForm() {
             />
           </div>
         </div>
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 bg-white/[.025] p-4">
+        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white/[.025] p-4">
           <input
             type="checkbox"
             checked={form.anonymous}
@@ -279,7 +279,7 @@ export function HewaHelpForm() {
             className="mt-1 h-4 w-4 accent-teal-300"
           />
           <span>
-            <b className="block text-sm text-white">
+            <b className="block text-sm text-slate-900">
               Submit without contact details
             </b>
             <span className="mt-1 block text-xs leading-5 text-slate-500">
@@ -297,7 +297,7 @@ export function HewaHelpForm() {
             className="mt-1 h-4 w-4 accent-teal-300"
           />
           <span>
-            <b className="block text-sm text-white">
+            <b className="block text-sm text-slate-900">
               I understand how this request is handled
             </b>
             <span className="mt-1 block text-xs leading-5 text-slate-500">
@@ -310,12 +310,12 @@ export function HewaHelpForm() {
         {error && (
           <p
             role="alert"
-            className="rounded-lg border border-rose-300/20 bg-rose-300/10 p-3 text-sm text-rose-200"
+            className="rounded-lg border border-rose-300/20 bg-rose-300/10 p-3 text-sm text-rose-800"
           >
             {error}
           </p>
         )}
-        <div className="rounded-xl border border-amber-300/15 bg-amber-300/[.05] p-4 text-xs leading-5 text-amber-100">
+        <div className="rounded-xl border border-amber-300/15 bg-amber-300/[.05] p-4 text-xs leading-5 text-amber-900">
           <div className="flex gap-2">
             <AlertCircle size={16} className="mt-0.5 shrink-0" />
             <p>

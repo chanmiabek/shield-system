@@ -35,7 +35,7 @@ export function ProvisionStaff() {
   return (
     <form
       onSubmit={submit}
-      className="mt-5 grid gap-3 rounded-xl border border-white/10 bg-black/10 p-4 sm:grid-cols-4"
+      className="mt-5 grid gap-3 rounded-xl border border-slate-200 bg-slate-100 p-4 sm:grid-cols-4"
     >
       <input
         required
@@ -43,12 +43,12 @@ export function ProvisionStaff() {
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="Existing registered email"
-        className="rounded-lg border border-white/15 bg-[#091629] p-3 text-sm"
+        className="rounded-lg border border-slate-300 bg-white p-3 text-sm"
       />
       <select
         value={role}
         onChange={(e) => setRole(e.target.value as 'RESPONDER' | 'ADMIN')}
-        className="rounded-lg border border-white/15 bg-[#091629] p-3 text-sm"
+        className="rounded-lg border border-slate-300 bg-white p-3 text-sm"
       >
         <option value="RESPONDER">Responder</option>
         <option value="ADMIN">Administrator</option>
@@ -57,7 +57,7 @@ export function ProvisionStaff() {
         value={organizationId}
         onChange={(e) => setOrganizationId(e.target.value)}
         placeholder="Organization UUID (optional)"
-        className="rounded-lg border border-white/15 bg-[#091629] p-3 text-sm"
+        className="rounded-lg border border-slate-300 bg-white p-3 text-sm"
       />
       <button
         disabled={busy}
@@ -66,7 +66,7 @@ export function ProvisionStaff() {
         {busy ? 'Provisioning…' : 'Grant staff role'}
       </button>
       {message && (
-        <p role="status" className="text-sm text-cyan-100 sm:col-span-4">
+        <p role="status" className="text-sm text-cyan-900 sm:col-span-4">
           {message}
         </p>
       )}

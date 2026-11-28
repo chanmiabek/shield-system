@@ -15,6 +15,17 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      ...['/dashboard/:path*', '/admin/:path*', '/responder/:path*'].map(
+        (source) => ({
+          source,
+          headers: [
+            {
+              key: 'Cache-Control',
+              value: 'private, no-store, max-age=0, must-revalidate',
+            },
+          ],
+        }),
+      ),
     ];
   },
 };

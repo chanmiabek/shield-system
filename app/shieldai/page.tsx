@@ -5,7 +5,7 @@ export const metadata: Metadata = {
 };
 export default function ShieldAIPage() {
   return (
-    <div className="min-h-screen bg-[#0a172b]">
+    <div className="min-h-screen bg-white">
       <ShieldAIWorkspace />
     </div>
   );

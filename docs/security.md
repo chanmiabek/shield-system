@@ -12,10 +12,11 @@
 - Audit event table, case-change trigger, and role-provision audit entries.
 - Shared Upstash Redis rate limiting when configured. Production requests fail closed if it is not configured.
 - Existing request validation and bounded payloads remain in place.
+- Dashboard HTML uses private, non-cacheable responses. Case dashboards subscribe to Supabase changes and still fetch records through existing role- and owner-scoped row-level security.
 
 ## Required deployment actions — do not accept sensitive live cases until complete
 
-1. Apply `supabase/migrations/202611270001_security_foundation.sql` to the production Supabase project. Confirm RLS is enabled and test policies using separate USER, RESPONDER, and ADMIN accounts.
+1. Apply `supabase/migrations/202611270001_security_foundation.sql` and `supabase/migrations/202611280001_case_realtime.sql` to the production Supabase project. Confirm RLS is enabled and test policies using separate USER, RESPONDER, and ADMIN accounts. Verify `emergency_requests` is included in the `supabase_realtime` publication.
 2. Configure Supabase Auth email templates, SMTP, allowed redirect URLs, minimum password policy, leaked-password protection, session lifetime, and recovery settings. Enforce TOTP MFA for staff in Supabase Auth policy. Test factor recovery and staff offboarding.
 3. Set all environment variables from `.env.example` in the deployment platform. `SUPABASE_SERVICE_ROLE_KEY` must never be prefixed with `NEXT_PUBLIC_`, returned to browsers, or logged.
 4. Configure Upstash Redis and set both REST credentials. The in-process limiter is development-only; production fails closed without Redis.
@@ -34,3 +35,4 @@
 - The initial staff provisioning API lists up to 1,000 Auth users. Large deployments should use a paginated, indexed provisioning workflow and an organization administration process.
 - The current UI provides case visibility; a complete audited case assignment/status-transition workflow and secure notification integration require organization-specific operational rules.
 - Supabase Auth MFA enforcement must also be configured in the Supabase project policy. Application route checks are defense in depth, not a replacement for provider-level policy.
+- Live case updates require Supabase Realtime to be available and the case publication migration to be applied. Realtime events are not a replacement for server-side queries or RLS; dashboard data is re-fetched through the authenticated server client.

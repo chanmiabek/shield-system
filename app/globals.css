@@ -1,10 +1,10 @@
 @import 'tailwindcss';
 
 :root {
-  color-scheme: dark;
-  --bg: #0a172b;
-  --panel: #101f35;
-  --cyan: #67e8f9;
+  color-scheme: light;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --cyan: #0e7490;
 }
 * {
   box-sizing: border-box;
@@ -16,7 +16,7 @@ html {
 body {
   margin: 0;
   background: var(--bg);
-  color: #f8fafc;
+  color: #0f172a;
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -31,12 +31,12 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 :focus-visible {
-  outline: 2px solid #67e8f9;
+  outline: 2px solid #0e7490;
   outline-offset: 3px;
 }
 ::selection {
-  background: rgb(103 232 249 / 25%);
-  color: white;
+  background: rgb(8 145 178 / 18%);
+  color: #0f172a;
 }
 .hero-grid {
   background-image: radial-gradient(
@@ -48,11 +48,11 @@ a {
 }
 .field {
   width: 100%;
-  border: 1px solid rgb(255 255 255 / 0.1);
+  border: 1px solid #cbd5e1;
   border-radius: 0.75rem;
-  background: #0a1729;
+  background: white;
   padding: 0.8rem 0.9rem;
-  color: white;
+  color: #0f172a;
   font-size: 0.875rem;
   outline: none;
   transition:
@@ -63,11 +63,12 @@ a {
   color: #64748b;
 }
 .field:focus {
-  border-color: rgb(94 234 212 / 0.55);
-  box-shadow: 0 0 0 3px rgb(94 234 212 / 0.08);
+  border-color: rgb(8 145 178 / 0.65);
+  box-shadow: 0 0 0 3px rgb(8 145 178 / 0.12);
 }
 .field option {
-  background: #102039;
+  background: white;
+  color: #0f172a;
 }
 @media (prefers-reduced-motion: reduce) {
   *,

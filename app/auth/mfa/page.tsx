@@ -6,7 +6,7 @@ export default async function MfaPage() {
   if (!identity) redirect('/auth/login');
   if (identity.profile.role === 'USER') redirect('/dashboard');
   return (
-    <main className="flex min-h-[75vh] items-center justify-center bg-[#091629] px-5 py-12">
+    <main className="flex min-h-[75vh] items-center justify-center bg-white px-5 py-12">
       <MfaSetup />
     </main>
   );

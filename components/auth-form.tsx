@@ -68,7 +68,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
   return (
     <form
       onSubmit={submit}
-      className="w-full max-w-md space-y-4 rounded-2xl border border-white/10 bg-[#101f35] p-7 text-white shadow-xl"
+      className="w-full max-w-md space-y-4 rounded-2xl border border-slate-200 bg-white p-7 text-slate-900 shadow-xl"
     >
       <h1 className="text-2xl font-black">{titles[mode]}</h1>
 
@@ -80,7 +80,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             autoComplete="name"
-            className="mt-2 w-full rounded-lg border border-white/15 bg-[#091629] p-3"
+            className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-3"
           />
         </label>
       )}
@@ -93,7 +93,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             autoComplete="email"
-            className="mt-2 w-full rounded-lg border border-white/15 bg-[#091629] p-3"
+            className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-3"
           />
         </label>
       )}
@@ -110,9 +110,9 @@ export function AuthForm({ mode }: { mode: Mode }) {
             autoComplete={
               mode === 'login' ? 'current-password' : 'new-password'
             }
-            className="mt-2 w-full rounded-lg border border-white/15 bg-[#091629] p-3"
+            className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-3"
           />
-          <span className="mt-1 block text-xs text-slate-400">
+          <span className="mt-1 block text-xs text-slate-600">
             Use at least 10 characters.
           </span>
         </label>
@@ -134,12 +134,12 @@ export function AuthForm({ mode }: { mode: Mode }) {
       {message && (
         <p
           role="status"
-          className="rounded-lg bg-white/5 p-3 text-sm text-cyan-100"
+          className="rounded-lg bg-slate-100 p-3 text-sm text-cyan-900"
         >
           {message}
         </p>
       )}
-      <div className="flex flex-wrap gap-4 text-sm text-cyan-200">
+      <div className="flex flex-wrap gap-4 text-sm text-cyan-800">
         {mode === 'login' && (
           <>
             <Link href="/auth/forgot-password">Forgot password?</Link>

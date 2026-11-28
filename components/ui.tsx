@@ -10,8 +10,8 @@ const buttonVariants = cva(
         primary:
           'bg-cyan-300 text-[#082039] shadow-lg shadow-cyan-950/20 hover:bg-cyan-200',
         secondary:
-          'border border-white/15 bg-white/5 text-white hover:bg-white/10',
-        ghost: 'text-slate-300 hover:bg-white/5 hover:text-white',
+          'border border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-100',
+        ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
       },
     },
     defaultVariants: { variant: 'primary' },
@@ -33,7 +33,7 @@ export function Panel({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
-        'rounded-2xl border border-white/10 bg-[#101f35] shadow-[0_18px_60px_-36px_rgba(0,0,0,.8)]',
+        'rounded-2xl border border-slate-200 bg-white shadow-[0_18px_60px_-36px_rgba(0,0,0,.8)]',
         className,
       )}
       {...props}
@@ -43,7 +43,7 @@ export function Panel({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[.16em] text-cyan-200">
+    <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[.16em] text-cyan-800">
       {children}
     </span>
   );

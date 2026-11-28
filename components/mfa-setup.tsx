@@ -52,9 +52,9 @@ export function MfaSetup() {
     }
   }
   return (
-    <section className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#101f35] p-7 text-white">
+    <section className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-7 text-slate-900">
       <h1 className="text-2xl font-black">Staff multi-factor authentication</h1>
-      <p className="mt-2 text-sm text-slate-400">
+      <p className="mt-2 text-sm text-slate-600">
         Administrator and responder accounts must enroll an authenticator app
         and verify a one-time code before accessing case data.
       </p>
@@ -81,7 +81,7 @@ export function MfaSetup() {
               />
             </div>
           )}
-          <code className="block break-all rounded bg-black/20 p-3 text-xs">
+          <code className="block break-all rounded bg-slate-100 p-3 text-xs">
             {secret}
           </code>
           <label className="block text-sm">
@@ -94,7 +94,7 @@ export function MfaSetup() {
               minLength={6}
               maxLength={6}
               required
-              className="mt-2 w-full rounded-lg border border-white/15 bg-[#091629] p-3"
+              className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-3"
             />
           </label>
           <button
@@ -106,7 +106,7 @@ export function MfaSetup() {
         </form>
       )}
       {message && (
-        <p role="status" className="mt-4 text-sm text-cyan-100">
+        <p role="status" className="mt-4 text-sm text-cyan-900">
           {message}
         </p>
       )}

@@ -81,16 +81,18 @@ The key is read only by server routes. Do not use `NEXT_PUBLIC_GEMINI_API_KEY`.
 ## Configure Supabase + Prisma
 
 1. Create a Supabase project and obtain the PostgreSQL connection strings.
-2. Set `DATABASE_URL` to the pooled connection string (port 6543, with `pgbouncer=true` if Supabase provides it).
-3. Set `DIRECT_URL` to the direct connection string (port 5432) for schema operations.
-4. Apply the schema:
+2. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` from the Supabase project API settings. The anon key is intended for browser use; never put the service-role key in a `NEXT_PUBLIC_` variable.
+3. Set `SUPABASE_SERVICE_ROLE_KEY` for server-only administrator provisioning.
+4. Set `DATABASE_URL` to the pooled connection string (port 6543, with `pgbouncer=true` if Supabase provides it).
+5. Set `DIRECT_URL` to the direct connection string (port 5432) for schema operations.
+6. Apply the schema:
 
 ```bash
 npm run db:generate
 npm run db:push
 ```
 
-5. Confirm the Prisma `Analysis` table exists and apply the `supabase/migrations/` SQL for `profiles`, `organizations`, `emergency_requests`, and `audit_events`.
+7. Confirm the Prisma `Analysis` table exists and apply the `supabase/migrations/` SQL for `profiles`, `organizations`, `emergency_requests`, `audit_events`, and realtime case updates.
 
 ## Optional URL reputation lookup
 

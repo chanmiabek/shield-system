@@ -1,10 +1,15 @@
 import { redirect } from 'next/navigation';
+import { ArrowUpRight, ClipboardList, Clock3, Plus, ShieldCheck } from 'lucide-react';
+import { CaseLiveRefresh } from '@/components/case-live-refresh';
+import { DashboardShell } from '@/components/dashboard-shell';
+import { CaseStatus, MetricCard } from '@/components/dashboard-widgets';
+import { Button, Panel } from '@/components/ui';
 import { getIdentity } from '@/lib/auth';
-import Link from 'next/link';
-import { SignOut } from '@/components/sign-out';
 import { createClient } from '@/lib/supabase/server';
+import Link from 'next/link';
 
 export const metadata = { title: 'My Shield dashboard' };
+export const dynamic = 'force-dynamic';
 
 export default async function DashboardPage() {
   const identity = await getIdentity();
@@ -15,64 +20,115 @@ export default async function DashboardPage() {
   if (role === 'RESPONDER') redirect('/responder');
 
   const supabase = await createClient();
-  const { data: cases } = await supabase
+  const { data: cases, error } = await supabase
     .from('emergency_requests')
     .select('reference,title,status,created_at')
     .eq('user_id', identity.user.id)
     .order('created_at', { ascending: false })
     .limit(50);
 
+  if (error) {
+    console.error('User dashboard case query failed:', error.code);
+    throw new Error('Your requests could not be securely loaded. Please try again.');
+  }
+
+  const requests = cases ?? [];
+  const openCount = requests.filter(
+    (item) => item.status !== 'RESOLVED' && item.status !== 'CLOSED',
+  ).length;
+  const mostRecent = requests[0]?.created_at
+    ? new Date(requests[0].created_at).toLocaleDateString()
+    : 'No requests yet';
+
   return (
-    <main className="min-h-screen bg-[#091629] px-5 py-12 text-white">
-      <div className="mx-auto max-w-5xl">
-        <p className="text-xs font-bold uppercase tracking-widest text-cyan-300">
-          Registered user
-        </p>
-        <h1 className="mt-2 text-3xl font-black">Your assistance dashboard</h1>
-        <div className="mt-2 flex items-center gap-4 text-slate-400">
-          <p>Signed in as {identity.user.email}</p>
-          <SignOut />
-        </div>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            className="rounded-lg bg-cyan-300 px-5 py-3 font-bold text-slate-950"
-            href="/hewahelp"
-          >
-            Submit assistance request
-          </Link>
-          <Link
-            className="rounded-lg border border-white/15 px-5 py-3"
-            href="/shieldai"
-          >
-            Open ShieldAI
-          </Link>
-        </div>
-        <section className="mt-10 rounded-2xl border border-white/10 bg-[#101f35] p-6">
-          <h2 className="text-xl font-bold">Your requests</h2>
-          {cases?.length ? (
-            <div className="mt-4 divide-y divide-white/10">
-              {cases.map((item) => (
-                <article
-                  key={item.reference}
-                  className="flex flex-wrap justify-between gap-3 py-4"
-                >
-                  <div>
-                    <p className="font-semibold">{item.title}</p>
-                    <p className="text-xs text-slate-400">{item.reference}</p>
-                  </div>
-                  <span className="text-sm text-cyan-200">
-                    {item.status.replaceAll('_', ' ')}
-                  </span>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <p className="mt-4 text-sm text-slate-400">
-              No assistance requests yet.
-            </p>
-          )}
-        </section>
+    <DashboardShell
+      role="USER"
+      activeHref="/dashboard"
+      name={identity.profile.display_name || 'Community member'}
+      email={identity.user.email || 'Signed-in account'}
+      title="Your assistance overview"
+      description="Track your requests and find the next step when you need support."
+    >
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <CaseLiveRefresh scope={`user-${identity.user.id}`} />
+        <Link href="/hewahelp">
+          <Button>
+            <Plus size={16} /> New assistance request
+          </Button>
+        </Link>
       </div>
-    </main>
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <MetricCard
+          label="Requests submitted"
+          value={requests.length}
+          detail="Most recent 50 requests"
+          icon={ClipboardList}
+        />
+        <MetricCard
+          label="In progress"
+          value={openCount}
+          detail="Awaiting review or follow-up"
+          icon={Clock3}
+        />
+        <MetricCard
+          label="Most recent request"
+          value={mostRecent}
+          detail="Only visible to you and authorized staff"
+          icon={ShieldCheck}
+        />
+      </div>
+
+      <Panel className="mt-5 overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4 sm:px-6">
+          <div>
+            <h2 className="font-bold text-slate-900">Your requests</h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Personal request details are not shown on this list.
+            </p>
+          </div>
+          <Link
+            href="/hewahelp"
+            className="inline-flex items-center gap-1 text-xs font-bold text-cyan-800 hover:text-slate-900"
+          >
+            HewaHelp <ArrowUpRight size={14} />
+          </Link>
+        </div>
+        {requests.length ? (
+          <div className="divide-y divide-slate-200">
+            {requests.map((item) => (
+              <article
+                key={item.reference}
+                className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-6"
+              >
+                <div className="min-w-0">
+                  <p className="truncate font-semibold text-slate-900">
+                    {item.title}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500">
+                    {item.reference} · {new Date(item.created_at).toLocaleDateString()}
+                  </p>
+                </div>
+                <CaseStatus status={item.status} />
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="px-6 py-12 text-center">
+            <ClipboardList
+              className="mx-auto text-slate-600"
+              size={28}
+              aria-hidden="true"
+            />
+            <h3 className="mt-3 font-semibold text-slate-700">
+              No requests yet
+            </h3>
+            <p className="mt-1 text-sm text-slate-500">
+              If you need support, HewaHelp can guide you through a request.
+            </p>
+          </div>
+        )}
+      </Panel>
+    </DashboardShell>
   );
 }

@@ -45,7 +45,13 @@ export async function POST(request: NextRequest) {
     if (!syntax.valid) {
       return NextResponse.json({ error: syntax.note }, { status: 400 });
     }
-    reputation = await checkUrlReputation(syntax.normalized!);
+    if (!syntax.normalized) {
+      return NextResponse.json(
+        { error: 'The submitted address could not be normalized.' },
+        { status: 400 },
+      );
+    }
+    reputation = await checkUrlReputation(syntax.normalized);
   }
   try {
     const { result, provider } = await analyzeContent(input);

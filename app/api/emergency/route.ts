@@ -53,7 +53,11 @@ export async function POST(request: NextRequest) {
       data.description,
       data.category,
     );
-  } catch {
+  } catch (error) {
+    console.error(
+      'Emergency AI classification unavailable:',
+      error instanceof Error ? error.name : 'unknown error',
+    );
     classification = {
       summary:
         'Your request was received for human review. AI classification was unavailable.',
